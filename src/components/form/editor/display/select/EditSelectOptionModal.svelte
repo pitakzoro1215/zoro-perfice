@@ -4,8 +4,6 @@
     import type {SelectOption} from "@perfice/model/form/display/select";
     import Button from "@perfice/components/base/button/Button.svelte";
     import {faTimes} from "@fortawesome/free-solid-svg-icons";
-    // noinspection ES6UnusedImports
-    import Fa from "svelte-fa";
     import IconPickerButton from "@perfice/components/base/iconPicker/IconPickerButton.svelte";
     import IconButton from "@perfice/components/base/button/IconButton.svelte";
     import type {FormQuestionDataType} from "@perfice/model/form/form";
