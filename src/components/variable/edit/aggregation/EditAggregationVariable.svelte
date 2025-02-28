@@ -2,15 +2,14 @@
     import {AggregateVariableType} from "@perfice/services/variable/types/aggregate";
     import {VariableTypeName} from "@perfice/model/variable/variable";
     import {variableEditProvider} from "@perfice/main.js";
-    import {type ListVariableFilter, ListVariableType} from "@perfice/services/variable/types/list";
     import type {Variable} from "@perfice/model/variable/variable.js";
     import type {EditAggregationVariableState} from "@perfice/stores/variable/editState";
     import DropdownButton from "@perfice/components/base/dropdown/DropdownButton.svelte";
     import {AGGREGATE_TYPES} from "@perfice/model/variable/ui";
     import EditListFilters from "@perfice/components/variable/edit/aggregation/EditListFilters.svelte";
-    import EditVariableName from "@perfice/components/variable/edit/EditVariableName.svelte";
-    import type {ConstantOrVariable} from "@perfice/services/variable/types/goal";
+    import type {JournalEntryFilter} from "@perfice/services/variable/filtering";
     import type {EditConstantOrVariableState} from "@perfice/model/goal/ui";
+    import {ListVariableType} from "@perfice/services/variable/types/list";
 
     let {variable, value, editState}: {
         variable: Variable,
@@ -21,7 +20,7 @@
 
     let aggregateType = $state<string>(value.getAggregateType());
     let field = $state<string>(value.getField());
-    let filters = $state<ListVariableFilter[]>(editState.listVariableValue.getFilters());
+    let filters = $state<JournalEntryFilter[]>(editState.listVariableValue.getFilters());
 
     function onEntityChange(formId: string) {
         entityFormId = formId;
@@ -50,7 +49,7 @@
         });
     }
 
-    function onFilterChange(newFilters: ListVariableFilter[]) {
+    function onFilterChange(newFilters: JournalEntryFilter[]) {
         filters = newFilters;
         variableEditProvider.updateVariable({
             ...editState.listVariable, type: {
