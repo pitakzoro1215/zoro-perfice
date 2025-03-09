@@ -1,12 +1,14 @@
 <script lang="ts">
     import {Chart} from 'chart.js';
     import 'chart.js/auto';
+    import {onMount} from "svelte";
 
     const {
         dataPoints,
         labels,
         hideLabels = false,
         hideGrid = false,
+        minimal = true,
         fillColor = "#9BD0F5",
         borderColor = "#36A2EB",
         ...rest
@@ -22,15 +24,15 @@
                 backgroundColor: fillColor,
                 tension: 0.5,
                 borderWidth: 2,
-                pointRadius: 0,
-                pointHoverRadius: 10
+                pointRadius: minimal ? 0 : undefined,
+                pointHoverRadius: minimal ? 10 : undefined
             }
         ]
     });
     let canvasElem: HTMLCanvasElement;
     let chart: Chart;
 
-    $effect(() => {
+    onMount(() => {
         chart = new Chart(canvasElem, {
             type: 'line',
             data,
@@ -84,13 +86,6 @@
         return () => {
             chart.destroy();
         };
-    });
-
-    $effect(() => {
-        if (chart) {
-            chart.data = data;
-            chart.update();
-        }
     });
 
     Chart.defaults.set('plugins.legend', {display: false});
